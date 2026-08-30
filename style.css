@@ -1,0 +1,455 @@
+/* ==========================================
+   haruレジ プロモーションサイト
+   デザインコンセプト：経営ステートメント（帳票・レター）
+   ========================================== */
+
+:root {
+    --paper: #FFFFFF;
+    --surface: #F3F4F7;
+    --surface-deep: #E7E9ED;
+    --ink: #14181F;
+    --ink-light: #5B6270;
+    --navy: #1B2A4A;
+    --navy-deep: #0E1830;
+    --brass: #A9812E;
+    --brass-light: #C9A227;
+    --green: #1B7A5B;
+    --line: rgba(20, 24, 31, 0.14);
+
+    --font-display: 'Shippori Mincho', serif;
+    --font-body: 'Noto Sans JP', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --max-width: 920px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(180deg, var(--navy-deep) 0, var(--navy-deep) 340px, var(--surface) 340px);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    margin: 0;
+    line-height: 1.4;
+}
+
+p { margin: 0; }
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--brass-light);
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15.5px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.btn .arrow { transition: transform 0.18s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn:focus-visible {
+    outline: 3px solid var(--brass-light);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: var(--brass);
+    color: #fff;
+    box-shadow: 0 5px 0 #7E5F20;
+}
+.btn-primary:hover { background: var(--brass-light); box-shadow: 0 3px 0 #7E5F20; }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #7E5F20; }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+}
+.btn-ghost:hover { background: var(--navy); color: #fff; }
+
+.btn-small { padding: 9px 18px; font-size: 14px; }
+.btn-large { padding: 17px 34px; font-size: 18px; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14, 24, 48, 0.72);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.site-header.scrolled {
+    background: rgba(14, 24, 48, 0.95);
+    border-bottom-color: rgba(255,255,255,0.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+}
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+.logo span { color: var(--brass-light); }
+
+.header-nav {
+    display: flex;
+    gap: 26px;
+    margin-right: auto;
+    margin-left: 40px;
+}
+.header-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+.header-link:hover { color: #fff; }
+
+/* ---------- ヒーロー ---------- */
+.hero {
+    padding: 64px 20px 40px;
+    display: flex;
+    justify-content: center;
+}
+.hero-inner {
+    width: 100%;
+    max-width: 600px;
+}
+
+.statement {
+    background: var(--paper);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(14,24,48,0.28), 0 2px 0 rgba(14,24,48,0.06);
+}
+
+.statement-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--brass) 100%);
+}
+
+.statement-body {
+    padding: 34px 38px 40px;
+}
+
+.statement-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+}
+.statement-serial {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+}
+
+.headline {
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 18px;
+    color: var(--navy);
+}
+.headline span { display: block; }
+
+.sub {
+    font-size: 15px;
+    color: var(--ink-light);
+    text-align: left;
+    max-width: 440px;
+    margin: 0 0 4px;
+}
+
+.statement-divider {
+    border-top: 1px solid var(--line);
+    margin: 24px 0;
+}
+
+.ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+}
+.ledger li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0;
+    color: var(--ink);
+}
+.ledger li span:first-child { white-space: nowrap; font-weight: 500; }
+.ledger li i {
+    flex: 1;
+    border-bottom: 1px dotted var(--line);
+    height: 1px;
+    transform: translateY(-4px);
+}
+.ledger li b {
+    color: var(--green);
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.cta-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.statement-note {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--ink-light);
+}
+
+/* ---------- 「印刷」演出 ---------- */
+.receipt-line {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-2px);
+    transition: opacity 0.45s ease, clip-path 0.45s ease, transform 0.45s ease;
+}
+.receipt-line.printed {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+}
+
+/* ---------- ステップ ---------- */
+.steps {
+    max-width: var(--max-width);
+    margin: 88px auto 0;
+    padding: 0 24px;
+}
+.section-title {
+    font-size: clamp(24px, 4.5vw, 32px);
+    font-weight: 700;
+    text-align: center;
+    color: var(--navy);
+}
+.section-sub {
+    text-align: center;
+    color: var(--ink-light);
+    margin-top: 10px;
+}
+
+.steps-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.step {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 28px 24px;
+}
+.step-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--brass);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+.step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 12px 0 8px;
+    color: var(--ink);
+}
+.step p {
+    font-size: 14px;
+    color: var(--ink-light);
+}
+
+/* ---------- 機能一覧 ---------- */
+.features {
+    max-width: var(--max-width);
+    margin: 96px auto 0;
+    padding: 0 24px;
+}
+
+.feature-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+.feature-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(14,24,48,0.10);
+    border-color: var(--brass-light);
+}
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-card h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+.feature-card p {
+    font-size: 13px;
+    color: var(--ink-light);
+}
+
+/* ---------- スクロール演出 ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- 最終CTA ---------- */
+.final-cta {
+    margin: 120px 0 0;
+    padding: 76px 24px;
+    background: var(--navy-deep);
+    text-align: center;
+}
+.final-cta-inner {
+    max-width: 640px;
+    margin: 0 auto;
+}
+.final-cta-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+.final-cta h2 {
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+}
+.final-cta p {
+    color: rgba(255,255,255,0.68);
+    margin-bottom: 30px;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+    background: var(--navy-deep);
+    color: var(--paper);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px 24px 46px;
+    text-align: center;
+}
+.footer-logo {
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+.footer-thanks {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    color: rgba(247,243,231,0.6);
+    margin-bottom: 10px;
+}
+.footer-contact {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: rgba(247,243,231,0.75);
+    margin-bottom: 8px;
+}
+.footer-contact a { text-decoration: underline; }
+.footer-copy {
+    font-size: 12px;
+    color: rgba(247,243,231,0.45);
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 720px) {
+    .header-nav { display: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+    .statement-body { padding: 28px 22px 32px; }
+    .feature-grid { grid-template-columns: 1fr; }
+}
