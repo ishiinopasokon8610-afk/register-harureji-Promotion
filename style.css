@@ -260,6 +260,29 @@ p { margin: 0; }
     color: var(--ink-light);
 }
 
+.free-badge {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.free-badge strong {
+    background: var(--green);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+.free-badge span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+}
+
 /* ---------- 「印刷」演出 ---------- */
 .receipt-line {
     opacity: 0;
@@ -272,6 +295,35 @@ p { margin: 0; }
     clip-path: inset(0 0 0% 0);
     transform: translateY(0);
 }
+
+/* ---------- 選ばれる理由 ---------- */
+.why {
+    max-width: var(--max-width);
+    margin: 88px auto 0;
+    padding: 0 24px;
+}
+.why-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.why-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brass);
+    border-radius: 8px;
+    padding: 24px 22px;
+}
+.why-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--brass);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+.why-card h3 { font-size: 17px; margin: 10px 0 8px; color: var(--navy); }
+.why-card p { font-size: 13.5px; color: var(--ink-light); }
 
 /* ---------- ステップ ---------- */
 .steps {
@@ -370,6 +422,60 @@ p { margin: 0; }
     color: var(--ink-light);
 }
 
+/* ---------- 仕様一覧 ---------- */
+.spec { max-width: 720px; margin: 96px auto 0; padding: 0 24px; }
+.spec-wrap { margin-top: 32px; overflow-x: auto; }
+.spec-table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+.spec-table th, .spec-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+.spec-table th { width: 30%; color: var(--navy); font-weight: 700; background: var(--surface); }
+
+/* ---------- 開閉できるセクション ---------- */
+.fold-summary {
+    list-style: none;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+}
+.fold-summary::-webkit-details-marker { display: none; }
+.fold-summary::after {
+    content: "閉じる ▲";
+    display: table;
+    margin: 12px auto 0;
+    padding: 4px 14px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+}
+.fold:not([open]) > .fold-summary::after { content: "開く ▼"; }
+.fold-summary:hover::after { border-color: var(--brass-light); }
+.fold-summary:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 4px; }
+
+/* ---------- よくある質問 ---------- */
+.faq {
+    max-width: 720px;
+    margin: 96px auto 0;
+    padding: 0 24px;
+}
+.faq-list { margin-top: 32px; display: grid; gap: 10px; }
+.faq-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 20px;
+}
+.faq-item summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+}
+.faq-item p { padding: 0 0 16px; font-size: 14px; color: var(--ink-light); }
+
 /* ---------- スクロール演出 ---------- */
 .reveal {
     opacity: 0;
@@ -447,6 +553,7 @@ p { margin: 0; }
 @media (max-width: 720px) {
     .header-nav { display: none; }
     .steps-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 420px) {
