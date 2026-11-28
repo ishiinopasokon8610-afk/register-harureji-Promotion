@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>haruレジ ｜ 完全無料の音声対応POSレジ｜登録不要・初期費用0円・月額0円</title>
-<meta name="description" content="完全無料で使える、小さなお店のための音声対応POSレジ「haruレジ」。初期費用0円・月額0円・アカウント登録不要。会計の読み上げ、会員・ポイント管理、複数端末のリアルタイム同期、オフライン対応、年齢確認・詐欺注意、売上分析まで、専用機器なしでブラウザだけで使えます。">
+<meta name="description" content="完全無料で使える、小さなお店のための音声対応POSレジ「haruレジ」。初期費用0円・月額0円・アカウント登録不要。会計の読み上げ、セルフレジ、お客様受付、バーコード伝票、会員・ポイント管理、複数端末のリアルタイム同期、オフライン対応、年齢確認・詐欺注意、売上分析まで、専用機器なしでブラウザだけで使えます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="haruレジ ｜ 完全無料の音声対応POSレジ">
 <meta property="og:description" content="初期費用0円・月額0円・登録不要。しゃべるレジで、会計も会員管理も複数端末同期もこれひとつ。">
@@ -34,6 +34,9 @@
     "売上・勤怠（タイムカード）の分析",
     "売上データのExcel（xlsx）出力",
     "タッチパネル注文（セルフオーダー・写真メニュー・4言語切り替え）",
+    "セルフレジ（お客様が自分で商品を登録、会計はレジで）",
+    "お客様受付",
+    "自動化バーコードによる伝票の作成",
     "会計の保留・返金・やり直し・領収書発行",
     "レジ精算（現金の過不足計算・税区分別の売上内訳）",
     "タイムカード・給与計算",
@@ -56,6 +59,9 @@
     { "@type": "Question", "name": "キャッシュレス決済には対応していますか？", "acceptedAnswer": { "@type": "Answer", "text": "haruレジは決済端末と直接連携しません。クレジットカードやQRコード決済などは、お手持ちの決済端末で金額を入力して決済します。haruレジ自体は完全無料です。" } },
     { "@type": "Question", "name": "売上データを出力できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。売上データをExcel（xlsx）形式で出力できます。" } },
     { "@type": "Question", "name": "お客様が自分で注文するセルフオーダーはできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。タッチパネル注文で、卓番を選んで写真メニューから注文できます。サイズやトッピングの選択、日本語・英語・中国語・韓国語の4言語切り替えにも対応しています。" } },
+    { "@type": "Question", "name": "セルフレジはできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。お客様が自分で商品を登録するセルフレジに対応しています。会計（お支払い）はレジで行います。" } },
+    { "@type": "Question", "name": "お客様の受付はできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。お客様受付に対応しています。" } },
+    { "@type": "Question", "name": "伝票は作れますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。自動化バーコードを使って伝票を作成できます。" } },
     { "@type": "Question", "name": "AIによる売上分析はできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。売上・商品・会員の集計データ（個人情報は含みません）をもとに、AIが分析やアドバイスをします。12種類のテンプレートや自由な質問、音声入力に対応しています。" } },
     { "@type": "Question", "name": "バックアップはできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。Google Driveへのバックアップと復元に対応しています。" } },
     { "@type": "Question", "name": "どんなお店に向いていますか？", "acceptedAnswer": { "@type": "Answer", "text": "小売店、飲食店、コンビニエンスストアのような小さなお店に向いています。年齢確認や特殊詐欺の注意喚起もレジが促します。" } }
@@ -240,6 +246,21 @@
                 <h3>タイムカード・給与</h3>
                 <p>バーコードで打刻。給与計算・有給登録・XLSX出力に対応します。</p>
             </article>
+            <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 21h8M12 15v6M8 8h8"/></svg></div>
+                <h3>セルフレジ</h3>
+                <p>お客様が自分で商品を登録。お支払いは、レジでスムーズに行えます。</p>
+            </article>
+            <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.8-4 3.5-6 7-6s6.2 2 7 6"/></svg></div>
+                <h3>お客様受付</h3>
+                <p>ご来店のお客様の受付も、haruレジでおこなえます。</p>
+            </article>
+            <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+                <h3>バーコードで伝票</h3>
+                <p>自動化バーコードを使って、伝票も作成できます。</p>
+            </article>
         </div>
         </details>
     </section>
@@ -262,6 +283,9 @@
                     <tr><th>会計履歴</th><td>取引番号・日時・担当者・合計金額・支払方法（現金／QR決済／クレジット）・購入内容・付与ポイントを一覧で確認。レシートの再発行にも対応</td></tr>
                     <tr><th>データ出力</th><td>売上データをExcel（xlsx）形式で出力でき、Excelなどの表計算ソフトでそのまま集計・加工できます</td></tr>
                     <tr><th>タッチパネル注文</th><td>お客様が画面で注文するセルフオーダー。卓番選択、写真メニュー、サイズ・トッピングなどのバリエーション、日本語・English・中文・한국어の4言語切り替え（自動翻訳）、店員呼び出し</td></tr>
+                    <tr><th>セルフレジ</th><td>お客様が自分で商品を登録するセルフレジに対応。会計（お支払い）はレジで行います</td></tr>
+                    <tr><th>お客様受付</th><td>ご来店のお客様の受付に対応</td></tr>
+                    <tr><th>伝票</th><td>「自動化バーコード」を使って伝票を作成できます</td></tr>
                     <tr><th>会計機能</th><td>バーコードスキャン、現金・クレジット・QR決済の記録、お釣り自動計算、会計の保留、返金（1週間以内）、会計のやり直し、領収書発行、免税対象の記録、2人態勢、レジ休止</td></tr>
                     <tr><th>割引・クーポン</th><td>%値引・円値引・半額、会員ランク割引（ゴールド3%・ダイヤモンド5%）、ポイント倍率（2倍デーなど）、商品の自動追加と割引をまとめた「自動化バーコード」（期間指定・使い切り対応、PDF印刷可）</td></tr>
                     <tr><th>レジ精算</th><td>1日の終わりに、レジ内の現金を枚数で入力して過不足を自動計算。10%・8%・免税の税区分別売上内訳も確認（申告の参考値）</td></tr>
@@ -286,6 +310,9 @@
             <details class="faq-item reveal"><summary>キャッシュレス決済には対応していますか？</summary><p>haruレジは決済端末と直接連携しません。クレジットカードやQRコード決済などは、お手持ちの決済端末で金額を入力して決済し、haruレジには支払方法を選んで記録します。そのぶん決済サービスを自由に選べ、haruレジ自体は完全無料です。</p></details>
             <details class="faq-item reveal"><summary>売上データを出力できますか？</summary><p>はい。お会計履歴の画面から、売上データをExcel（xlsx）形式で出力できます。</p></details>
             <details class="faq-item reveal"><summary>お客様が自分で注文するセルフオーダーはできますか？</summary><p>はい。「タッチパネル注文」で、卓番を選んで写真メニューから注文できます。サイズやトッピングなどの選択肢、日本語・English・中文・한국어の4言語切り替えにも対応しています。</p></details>
+            <details class="faq-item reveal"><summary>セルフレジはできますか？</summary><p>はい。お客様が自分で商品を登録するセルフレジに対応しています。会計（お支払い）はレジで行うため、現金やキャッシュレスもいつも通りの流れで受け取れます。</p></details>
+            <details class="faq-item reveal"><summary>お客様の受付はできますか？</summary><p>はい。ご来店のお客様の受付に対応しています。</p></details>
+            <details class="faq-item reveal"><summary>伝票は作れますか？</summary><p>はい。「自動化バーコード」を使って、伝票を作成できます。</p></details>
             <details class="faq-item reveal"><summary>AIによる売上分析はできますか？</summary><p>はい。売上・商品・会員の集計データ（個人情報は含みません）をもとに、AIが分析やアドバイスをします。「本日・週間・月間の比較」「売れ筋・不振品」など12種類のテンプレートから選べ、自由な質問や音声入力も使えます。</p></details>
             <details class="faq-item reveal"><summary>バックアップはできますか？</summary><p>はい。Google Driveへのバックアップと復元に対応しています。データは自動でクラウドにも保存されます。</p></details>
             <details class="faq-item reveal"><summary>どんなお店に向いていますか？</summary><p>小売店、飲食店、コンビニエンスストアのような小さなお店に向いています。年齢確認や特殊詐欺の注意喚起もレジが促します。</p></details>
