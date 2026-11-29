@@ -325,6 +325,41 @@ p { margin: 0; }
 .why-card h3 { font-size: 17px; margin: 10px 0 8px; color: var(--navy); }
 .why-card p { font-size: 13.5px; color: var(--ink-light); }
 
+
+/* ---------- 初心者も安心（PDF・サポート） ---------- */
+.support {
+    max-width: var(--max-width);
+    margin: 88px auto 0;
+    padding: 0 24px;
+}
+.support-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.support-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.support-label {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+.support-card h3 { font-size: 18px; color: var(--navy); }
+.support-card p { font-size: 14px; color: var(--ink-light); margin-bottom: 6px; }
+.faq-item p a { color: var(--navy); font-weight: 700; }
+
 /* ---------- ステップ ---------- */
 .steps {
     max-width: var(--max-width);
@@ -554,6 +589,7 @@ p { margin: 0; }
     .header-nav { display: none; }
     .steps-grid { grid-template-columns: 1fr; }
     .why-grid { grid-template-columns: 1fr; }
+    .support-grid { grid-template-columns: 1fr; }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 420px) {
