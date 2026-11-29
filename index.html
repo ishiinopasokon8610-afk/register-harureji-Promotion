@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>POSレジならharuレジ ｜ 完全無料の音声対応レジ｜登録不要・初期費用0円・月額0円</title>
-<meta name="description" content="完全無料で使える、小さなお店のための音声対応レジ「haruレジ」。初期費用0円・月額0円・アカウント登録不要。会計の読み上げ、セルフレジ、券売機、お客様受付、バーコード伝票、会員・ポイント管理、複数端末のリアルタイム同期、オフライン対応、年齢確認・詐欺注意、売上分析まで、専用機器なしでブラウザだけで使えます。使い方PDFガイドとGmailサポート付きで、初心者でも安心です。">
+<meta name="description" content="完全無料で使える、小さなお店のための音声対応レジ「haruレジ」。初期費用0円・月額0円・アカウント登録不要。会計の読み上げ、セルフレジ、券売機、お客様受付、バーコード伝票、会員・ポイント管理、複数端末のリアルタイム同期、オフライン対応、年齢確認・詐欺注意、売上分析、Excel日報・レシート再発行まで、専用機器なしでブラウザだけで使えます。使い方PDFガイドとGmailサポート付きで、初心者でも安心です。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="haruレジ ｜ 完全無料の音声対応レジ">
 <meta property="og:description" content="初期費用0円・月額0円・登録不要。しゃべるレジで、会計も会員管理も複数端末同期もこれひとつ。">
@@ -33,6 +33,9 @@
     "自動化バーコード（商品追加と割引を1本に）",
     "売上・勤怠（タイムカード）の分析",
     "売上データのExcel（xlsx）出力",
+    "業務終了でExcel日報と精算レシート画像を自動保存",
+    "精算レシート（総売上・純売上、税率別の対象額と消費税額、決済方法別、現金の過不足、客数・客単価）",
+    "決済端末の日計との照合、部門別・商品別の売上、日報・レシートの再発行（画像・Excel・CSV）",
     "タッチパネル注文（セルフオーダー・写真メニュー・4言語切り替え）",
     "セルフレジ（お客様が自分で商品を登録、会計はレジで）",
     "券売機機能",
@@ -61,6 +64,9 @@
     { "@type": "Question", "name": "会員やポイントの管理はできますか？", "acceptedAnswer": { "@type": "Answer", "text": "年齢やランクに応じたポイント付与と有効期限の管理を自動で行います。" } },
     { "@type": "Question", "name": "キャッシュレス決済には対応していますか？", "acceptedAnswer": { "@type": "Answer", "text": "haruレジは決済端末と直接連携しません。クレジットカードやQRコード決済などは、お手持ちの決済端末で金額を入力して決済します。haruレジ自体は完全無料です。" } },
     { "@type": "Question", "name": "売上データを出力できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。売上データをExcel（xlsx）形式で出力できます。" } },
+    { "@type": "Question", "name": "閉店時の日報は作れますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。現金を枚数で入力して「本日の業務を終了」すると、精算レシートの画像とExcel（xlsx）の日報が自動で保存されます。総売上・純売上、10%・8%別の対象額と消費税額（申告の参考値）、決済方法別の売上、現金の過不足、取引件数・客数・客単価などをまとめます。" } },
+    { "@type": "Question", "name": "日報やレシートはあとから再発行できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。日付を選んで、精算レシート・決済端末の日計・部門別/商品別売上を、画像・Excel・CSVでいつでも出し直せます。" } },
+    { "@type": "Question", "name": "キャッシュレス売上を決済端末の日計と照合できますか？", "acceptedAnswer": { "@type": "Answer", "text": "haruレジは決済端末と連携しませんが、端末の日計レシートの金額を入力すると、haruレジ側の売上と一致しているかを確認できます。" } },
     { "@type": "Question", "name": "お客様が自分で注文するセルフオーダーはできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。タッチパネル注文で、卓番を選んで写真メニューから注文できます。サイズやトッピングの選択、日本語・英語・中国語・韓国語の4言語切り替えにも対応しています。" } },
     { "@type": "Question", "name": "セルフレジはできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。お客様が自分で商品を登録するセルフレジに対応しています。会計（お支払い）はレジで行います。" } },
     { "@type": "Question", "name": "券売機として使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。券売機機能に対応しています。" } },
@@ -90,6 +96,7 @@
             <a href="#features" class="header-link">機能</a>
             <a href="#why" class="header-link">選ばれる理由</a>
             <a href="#steps" class="header-link">使い方</a>
+            <a href="#daily" class="header-link">日報</a>
             <a href="#support" class="header-link">サポート</a>
             <a href="#faq" class="header-link">よくある質問</a>
         </nav>
@@ -132,6 +139,7 @@
                         <li class="receipt-line" data-line><span>会員・ポイント管理</span><i></i><b>✓</b></li>
                         <li class="receipt-line" data-line><span>複数端末リアルタイム同期</span><i></i><b>✓</b></li>
                         <li class="receipt-line" data-line><span>オフライン対応＋自動バックアップ</span><i></i><b>✓</b></li>
+                        <li class="receipt-line" data-line><span>閉店作業でExcel日報を自動作成</span><i></i><b>✓</b></li>
                     </ul>
 
                     <div class="statement-divider" aria-hidden="true"></div>
@@ -183,6 +191,77 @@
                 <p>レシート・領収書を発行しつつ、データはクラウドへ自動バックアップ。消える心配がありません。</p>
             </article>
         </div>
+        </details>
+    </section>
+
+    <!-- ============ 日報・レジ締め ============ -->
+    <section class="daily" id="daily">
+        <details class="fold" open>
+            <summary class="fold-summary"><h2 class="section-title reveal">閉店作業は、日報まで一気に。</h2></summary>
+            <p class="section-sub reveal">現金を数えて「業務終了」を押すだけ。精算レシートとExcelが、手元に残ります。</p>
+
+            <div class="daily-grid">
+                <div class="daily-sheet reveal" role="img" aria-label="精算レシートのサンプル">
+                    <div class="daily-sheet-bar" aria-hidden="true"></div>
+                    <div class="daily-sheet-body">
+                        <div class="daily-sheet-head"><b>精算レシート（日計）</b><span>SAMPLE</span></div>
+                        <ul class="daily-ledger">
+                            <li><span>総売上高</span><i></i><b>¥128,400</b></li>
+                            <li><span>値引</span><i></i><b class="minus">-¥2,000</b></li>
+                            <li><span>返品</span><i></i><b class="minus">-¥1,200</b></li>
+                            <li class="strong"><span>純売上高（税込）</span><i></i><b>¥125,200</b></li>
+                        </ul>
+                        <p class="daily-sheet-sub">税率ごとの内訳</p>
+                        <ul class="daily-ledger">
+                            <li><span>10% 対象額／消費税額</span><i></i><b>¥98,000／¥8,909</b></li>
+                            <li><span>8%（軽減）対象額／消費税額</span><i></i><b>¥27,200／¥2,014</b></li>
+                        </ul>
+                        <p class="daily-sheet-sub">決済方法別</p>
+                        <ul class="daily-ledger">
+                            <li><span>現金</span><i></i><b>¥62,200</b></li>
+                            <li><span>クレジット</span><i></i><b>¥41,000</b></li>
+                            <li><span>QR決済</span><i></i><b>¥22,000</b></li>
+                        </ul>
+                        <p class="daily-sheet-sub">現金在高</p>
+                        <ul class="daily-ledger">
+                            <li><span>理論値（準備金＋現金売上）</span><i></i><b>¥82,200</b></li>
+                            <li><span>数えた現金</span><i></i><b>¥82,200</b></li>
+                            <li class="strong"><span>過不足</span><i></i><b class="ok">± ¥0</b></li>
+                        </ul>
+                        <p class="daily-sheet-sub">客数・取引</p>
+                        <ul class="daily-ledger">
+                            <li><span>取引件数／客数</span><i></i><b>96件／96人</b></li>
+                            <li><span>客単価</span><i></i><b>¥1,304</b></li>
+                        </ul>
+                        <p class="daily-sheet-note">※表示内容のイメージ（数字はサンプルです）</p>
+                    </div>
+                </div>
+
+                <div class="daily-side">
+                    <article class="daily-card reveal">
+                        <span class="daily-label">RECEIPT 01</span>
+                        <h3>精算レシート</h3>
+                        <p>総売上・純売上（値引・返品の前後）、10%・8%別の対象額と消費税額、決済方法別の売上、現金在高の理論値と過不足、取引件数・客数・客単価、返品の件数と金額をひとまとめに。</p>
+                    </article>
+                    <article class="daily-card reveal">
+                        <span class="daily-label">RECEIPT 02</span>
+                        <h3>決済端末の日計と照合</h3>
+                        <p>クレジット・QRなど決済種別ごとの件数と金額を集計。端末の日計レシートの金額を入れると、haruレジ側の売上と合っているかその場で確認できます。</p>
+                    </article>
+                    <article class="daily-card reveal">
+                        <span class="daily-label">RECEIPT 03</span>
+                        <h3>部門別・商品別の売上</h3>
+                        <p>どの部門・どの商品がいくら売れたかを一覧に。値引きや返品も反映した数字だから、仕入れや品ぞろえの見直しに使えます。</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="daily-formats reveal">
+                <div class="daily-format"><b>Excel（xlsx）</b><span>シート分け・桁区切り付き。そのまま集計・加工できます</span></div>
+                <div class="daily-format"><b>レシート画像（PNG）</b><span>印刷や共有、保管に便利です</span></div>
+                <div class="daily-format"><b>CSV</b><span>ほかのソフトへの取り込みに</span></div>
+            </div>
+            <p class="daily-note reveal">日付を選べば、過去の日報やレシートもあとから何度でも再発行できます。<br>※消費税額は申告の参考値です。</p>
         </details>
     </section>
 
@@ -268,7 +347,7 @@
             <article class="feature-card reveal">
                 <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></div>
                 <h3>レジ精算</h3>
-                <p>現金を枚数で入力して過不足を自動計算。税区分別の売上内訳も確認できます。</p>
+                <p>現金を枚数で入力して過不足を自動計算。終了時にExcel日報とレシート画像を自動保存し、あとから再発行もできます。</p>
             </article>
             <article class="feature-card reveal">
                 <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -315,7 +394,7 @@
                     <tr><th>売上・分析</th><td>本日・週間・月間の売上分析（売れ筋、時間帯別売上、年齢層・性別）。AI店舗分析（質問テンプレート12種、音声入力対応）。売上・商品・会員の集計データのみを使い、個人情報は含みません</td></tr>
                     <tr><th>キャッシュレス</th><td>決済は手持ちの決済端末で行い、haruレジには支払方法（QR決済・クレジットなど）を選んで会計結果を記録する方式。決済手数料はお使いの決済サービスの規定に従います</td></tr>
                     <tr><th>会計履歴</th><td>取引番号・日時・担当者・合計金額・支払方法（現金／QR決済／クレジット）・購入内容・付与ポイントを一覧で確認。レシートの再発行にも対応</td></tr>
-                    <tr><th>データ出力</th><td>売上データをExcel（xlsx）形式で出力でき、Excelなどの表計算ソフトでそのまま集計・加工できます</td></tr>
+                    <tr><th>データ出力</th><td>売上データをExcel（xlsx）形式で出力でき、Excelなどの表計算ソフトでそのまま集計・加工できます。日報はExcel・CSV・レシート画像（PNG）で出力できます</td></tr>
                     <tr><th>タッチパネル注文</th><td>お客様が画面で注文するセルフオーダー。卓番選択、写真メニュー、サイズ・トッピングなどのバリエーション、日本語・English・中文・한국어の4言語切り替え（自動翻訳）、店員呼び出し</td></tr>
                     <tr><th>セルフレジ</th><td>お客様が自分で商品を登録するセルフレジに対応。会計（お支払い）はレジで行います</td></tr>
                     <tr><th>券売機</th><td>券売機機能に対応。お客様が画面でメニューを選べます</td></tr>
@@ -324,6 +403,7 @@
                     <tr><th>会計機能</th><td>バーコードスキャン、現金・クレジット・QR決済の記録、お釣り自動計算、会計の保留、返金（1週間以内）、会計のやり直し、領収書発行、免税対象の記録、2人態勢、レジ休止</td></tr>
                     <tr><th>割引・クーポン</th><td>%値引・円値引・半額、会員ランク割引（ゴールド3%・ダイヤモンド5%）、ポイント倍率（2倍デーなど）、商品の自動追加と割引をまとめた「自動化バーコード」（期間指定・使い切り対応、PDF印刷可）</td></tr>
                     <tr><th>レジ精算</th><td>1日の終わりに、レジ内の現金を枚数で入力して過不足を自動計算。10%・8%・免税の税区分別売上内訳も確認（申告の参考値）</td></tr>
+                    <tr><th>日報・レシート再発行</th><td>業務終了でExcel日報と精算レシート画像を自動保存。精算レシート（総売上・純売上、税率別の対象額と消費税額、決済方法別、現金の過不足、取引件数・客数・客単価、返品）、決済端末の日計との照合、部門別・商品別の売上を、日付を選んで画像・Excel・CSVで再発行できます</td></tr>
                     <tr><th>勤怠・給与</th><td>バーコード打刻のタイムカード（出勤・休憩・退勤）、給与計算、有給登録、XLSX出力</td></tr>
                     <tr><th>バックアップ</th><td>Google Driveへのバックアップと復元に対応</td></tr>
                     <tr><th>使い方ガイド</th><td>使い方をまとめたPDFを用意。初心者でも見ながら操作できます</td></tr>
@@ -346,6 +426,9 @@
             <details class="faq-item reveal"><summary>会員やポイントの管理はできますか？</summary><p>年齢やランクに応じたポイント付与と有効期限の管理を自動で行います。</p></details>
             <details class="faq-item reveal"><summary>キャッシュレス決済には対応していますか？</summary><p>haruレジは決済端末と直接連携しません。クレジットカードやQRコード決済などは、お手持ちの決済端末で金額を入力して決済し、haruレジには支払方法を選んで記録します。そのぶん決済サービスを自由に選べ、haruレジ自体は完全無料です。</p></details>
             <details class="faq-item reveal"><summary>売上データを出力できますか？</summary><p>はい。お会計履歴の画面から、売上データをExcel（xlsx）形式で出力できます。</p></details>
+            <details class="faq-item reveal"><summary>閉店時の日報は作れますか？</summary><p>はい。現金を枚数で入力して「本日の業務を終了」すると、精算レシートの画像とExcel（xlsx）の日報が自動で保存されます。総売上・純売上、10%・8%別の対象額と消費税額（申告の参考値）、決済方法別の売上、現金の過不足、取引件数・客数・客単価などをまとめます。</p></details>
+            <details class="faq-item reveal"><summary>日報やレシートはあとから再発行できますか？</summary><p>はい。日付を選んで、精算レシート・決済端末の日計・部門別/商品別売上を、画像・Excel・CSVでいつでも出し直せます。</p></details>
+            <details class="faq-item reveal"><summary>キャッシュレス売上を決済端末の日計と照合できますか？</summary><p>haruレジは決済端末と連携しませんが、端末の日計レシートの金額を入力すると、haruレジ側の売上と一致しているかを確認できます。</p></details>
             <details class="faq-item reveal"><summary>お客様が自分で注文するセルフオーダーはできますか？</summary><p>はい。「タッチパネル注文」で、卓番を選んで写真メニューから注文できます。サイズやトッピングなどの選択肢、日本語・English・中文・한국어の4言語切り替えにも対応しています。</p></details>
             <details class="faq-item reveal"><summary>セルフレジはできますか？</summary><p>はい。お客様が自分で商品を登録するセルフレジに対応しています。会計（お支払い）はレジで行うため、現金やキャッシュレスもいつも通りの流れで受け取れます。</p></details>
             <details class="faq-item reveal"><summary>券売機として使えますか？</summary><p>はい。券売機機能に対応しています。お客様が画面でメニューを選べます。</p></details>

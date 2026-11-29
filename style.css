@@ -326,6 +326,108 @@ p { margin: 0; }
 .why-card p { font-size: 13.5px; color: var(--ink-light); }
 
 
+/* ---------- 日報・レジ締め ---------- */
+.daily {
+    max-width: var(--max-width);
+    margin: 88px auto 0;
+    padding: 0 24px;
+}
+.daily-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.daily-sheet {
+    background: var(--paper);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(14,24,48,0.14), 0 2px 0 rgba(14,24,48,0.05);
+}
+.daily-sheet-bar { height: 6px; background: linear-gradient(90deg, var(--navy) 0%, var(--brass) 100%); }
+.daily-sheet-body { padding: 22px 24px 24px; }
+.daily-sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: 17px;
+}
+.daily-sheet-head span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+}
+.daily-sheet-sub {
+    margin: 14px 0 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+}
+.daily-ledger { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.daily-ledger li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+}
+.daily-ledger li span { font-weight: 500; }
+.daily-ledger li i {
+    flex: 1;
+    min-width: 8px;
+    border-bottom: 1px dotted var(--line);
+    height: 1px;
+    transform: translateY(-4px);
+}
+.daily-ledger li b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; font-size: 13px; }
+.daily-ledger li.strong span, .daily-ledger li.strong b { font-weight: 700; color: var(--navy); }
+.daily-ledger li b.minus { color: #B03A3A; }
+.daily-ledger li b.ok { color: var(--green); }
+.daily-sheet-note { margin-top: 14px; font-size: 11.5px; color: var(--ink-light); }
+
+.daily-side { display: grid; gap: 16px; }
+.daily-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brass);
+    border-radius: 8px;
+    padding: 20px 22px;
+}
+.daily-label {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--brass);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+.daily-card h3 { font-size: 17px; margin: 8px 0 6px; color: var(--navy); }
+.daily-card p { font-size: 13.5px; color: var(--ink-light); }
+
+.daily-formats {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+.daily-format {
+    background: var(--navy-deep);
+    color: #fff;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.daily-format b { font-family: var(--font-display); font-size: 16px; color: var(--brass-light); }
+.daily-format span { font-size: 12.5px; color: rgba(255,255,255,0.75); }
+.daily-note { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-light); }
+
 /* ---------- 初心者も安心（PDF・サポート） ---------- */
 .support {
     max-width: var(--max-width);
@@ -590,6 +692,8 @@ p { margin: 0; }
     .steps-grid { grid-template-columns: 1fr; }
     .why-grid { grid-template-columns: 1fr; }
     .support-grid { grid-template-columns: 1fr; }
+    .daily-grid { grid-template-columns: 1fr; }
+    .daily-formats { grid-template-columns: 1fr; }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 420px) {
